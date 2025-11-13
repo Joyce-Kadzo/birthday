@@ -1,0 +1,357 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Celebration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #ff4081;
+            text-shadow: 3px 3px 0 #ffccbc;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #5d4037;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .birthday-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cake {
+            width: 200px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .plate {
+            width: 240px;
+            height: 20px;
+            background: #8d6e63;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        .layer-bottom {
+            width: 180px;
+            height: 50px;
+            background: #ffccbc;
+            bottom: 20px;
+        }
+
+        .layer-middle {
+            width: 150px;
+            height: 40px;
+            background: #ffab91;
+            bottom: 70px;
+        }
+
+        .layer-top {
+            width: 120px;
+            height: 30px;
+            background: #ff8a65;
+            bottom: 110px;
+        }
+
+        .candle {
+            width: 10px;
+            height: 30px;
+            background: #ffd54f;
+            position: absolute;
+            bottom: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: #ff9800;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            bottom: 170px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 1; }
+            100% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+        }
+
+        .balloons-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .balloon {
+            width: 60px;
+            height: 70px;
+            border-radius: 50%;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .balloon:nth-child(1) {
+            background-color: #ff4081;
+            animation-delay: 0s;
+        }
+
+        .balloon:nth-child(2) {
+            background-color: #3f51b5;
+            animation-delay: 0.5s;
+        }
+
+        .balloon:nth-child(3) {
+            background-color: #4caf50;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(4) {
+            background-color: #ff9800;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .birthday-button {
+            background: linear-gradient(to bottom, #ff4081, #e91e63);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 20px 50px;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .birthday-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(to bottom, #e91e63, #c2185b);
+        }
+
+        .birthday-button:active {
+            transform: translateY(0) scale(1);
+        }
+
+        .birthday-wish {
+            font-size: 1.2rem;
+            color: #5d4037;
+            margin-top: 30px;
+            font-style: italic;
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .instructions {
+            margin-top: 20px;
+            color: #5d4037;
+            text-align: center;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 500px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.7;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .birthday-button {
+                font-size: 1.5rem;
+                padding: 15px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Happy Birthday!</h1>
+        <p class="subtitle">Click the special birthday button for a wonderful surprise!</p>
+    </div>
+    
+    <div class="container">
+        <div class="birthday-card">
+            <div class="cake">
+                <div class="plate"></div>
+                <div class="layer layer-bottom"></div>
+                <div class="layer layer-middle"></div>
+                <div class="layer layer-top"></div>
+                <div class="candle"></div>
+                <div class="flame"></div>
+            </div>
+            
+            <div class="balloons-container">
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+            </div>
+            
+            <a href="love.html" class="birthday-button" target="_blank" onclick="createConfetti(event)">Happy Birthday!</a>
+        </div>
+    </div>
+    
+    <p class="birthday-wish">Wishing you a day filled with happiness and a year filled with joy. May all your dreams and wishes come true!</p>
+    
+    <p class="instructions">Click the "Happy Birthday" button to open your special birthday surprise!</p>
+
+    <script>
+        function createConfetti(event) {
+            // Prevent the link from opening immediately
+            event.preventDefault();
+            
+            const colors = ['#ff4081', '#3f51b5', '#4caf50', '#ff9800', '#9c27b0', '#00bcd4'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation completes
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.remove();
+                    }
+                }, 5000);
+            }
+            
+            // Open the link after confetti animation starts
+            setTimeout(() => {
+                window.open('love.html', '_blank');
+            }, 500);
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const button = document.querySelector('.birthday-button');
+            
+            // Add a pulsing animation to the button
+            setInterval(() => {
+                button.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.3)';
+                setTimeout(() => {
+                    button.style.boxShadow = '0 10px 25px rgba(255, 64, 129, 0.5)';
+                }, 500);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
